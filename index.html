@@ -167,6 +167,8 @@ article pre code{background:none;border:0;padding:0;color:inherit;font-size:inhe
   .tw.stack td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:6px 0 1px}
   .tw:not(.stack) td,.tw:not(.stack) th{padding:8px 10px}
 }
+.sitefoot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--muted)}
+.sitefoot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -305,12 +307,14 @@ function stackTables(){
   });
 }
 
+const FOOTER = '<footer class="sitefoot">© 2026 Lingxun Kong · Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener license">CC BY-NC 4.0</a>. Linked sources belong to their authors.</footer>';
 function route(keepScroll){
   const id = (location.hash || "#home").slice(1);
   const i = COURSE.findIndex(m => m.id === id);
   const main = $("#main");
   if (i < 0) { main.innerHTML = home(); renderRail(null); document.title = "Agents & Harnesses Course"; }
   else { const m = COURSE[i]; main.innerHTML = moduleView(m, i); renderRail(m.id); wireQuiz(m); stackTables(); }
+  main.insertAdjacentHTML("beforeend", FOOTER);
   $("#rail").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded","false");
   if (!keepScroll) window.scrollTo(0,0);
 }
